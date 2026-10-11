@@ -1,6 +1,6 @@
-#This file is implemented as a CoNLL-U file reader and writer.
+# This file is implemented as a CoNLL-U file reader and writer.
 
-#encapsulating all information that belongs to a sentence.
+# encapsulating all information that belongs to a sentence.
 class Sentence:
     def __init__(self, tokens, mwt_lines, empty_lines, meta_lines):
         self.tokens = tokens            # tokens that gets involved in dependency relationships
@@ -8,15 +8,15 @@ class Sentence:
         self.empty_lines = empty_lines  # empty lines
         self.meta_lines = meta_lines    # meta-data
 
-#sent_id: to find the id of "sent_id"
+# sent_id: to find the id of "sent_id"
     def sent_id(self):
         for line in self.meta_lines:
             if line.startswith('# sent_id'):
                 return line.split('=', 1)[1].strip()
         return None
 
-#_parse_feats: parse feature information into a python dictionary
-#for example, Case=Erg|Number=Sing ==> {'Case': 'Erg', 'Number': 'Sing'}
+# _parse_feats: parse feature information into a python dictionary
+# for example, Case=Erg|Number=Sing ==> {'Case': 'Erg', 'Number': 'Sing'}
 def _parse_feats(feats_str):
     if feats_str == '_' or not feats_str:
         return {}
@@ -27,7 +27,7 @@ def _parse_feats(feats_str):
             to_return[f] = v
     return to_return
 
-#read_conllu: read the CoNLL-U file
+# read_conllu: read the CoNLL-U file
 def read_conllu(path_or_text, from_string=False):
     if from_string:
         text = path_or_text
@@ -50,7 +50,7 @@ def read_conllu(path_or_text, from_string=False):
             meta_lines.append(line)
             continue
         cols = line.split('\t')
-        if len(cols) != 10: #if anything wrong with the format, the line will be skippe
+        if len(cols) != 10: # if anything wrong with the format, the line will be skippe
             continue
         token_id = cols[0]
         if '-' in token_id:
@@ -79,7 +79,7 @@ def read_conllu(path_or_text, from_string=False):
     finish_sentence()
     return sentences
 
-#write_conllu: write the CoNLL-U file
+# write_conllu: write the CoNLL-U file
 def write_conllu(sentences):
     out_lines = []
     for sent in sentences:
