@@ -1,5 +1,10 @@
-# This file is used to calculate the two types of distances: Linear distance and Root distance
+# This file is used to calculate the two types of distances: Linear distance and Root distance.
 # This file is also in charge of sentence length.
+# The root word (head = 0) is excluded from both distances.
+# Its head is the artificial ROOT node, which is not a word, so there is
+# no word-to-word arc to measure. (RD would technically be 1 for this word,
+# but we drop the whole row so that LD and RD are always compared on
+# exactly the same words.)
 
 # Sentence length
 def sentence_length(sentence):
