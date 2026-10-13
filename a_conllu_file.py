@@ -1,6 +1,6 @@
 # This file is implemented as a CoNLL-U file reader and writer.
 
-# encapsulating all information that belongs to a sentence.
+# Encapsulating all information that belongs to a sentence.
 class Sentence:
     def __init__(self, tokens, mwt_lines, empty_lines, meta_lines):
         self.tokens = tokens            # tokens that gets involved in dependency relationships
@@ -8,7 +8,7 @@ class Sentence:
         self.empty_lines = empty_lines  # empty lines
         self.meta_lines = meta_lines    # meta-data
 
-# sent_id: to find the id of "sent_id"
+# Find the id of "sent_id"
     def sent_id(self):
         for line in self.meta_lines:
             if line.startswith('# sent_id'):
@@ -17,7 +17,7 @@ class Sentence:
 
 
 
-# read_conllu: read the CoNLL-U file
+# Read the CoNLL-U file
 def read_conllu(path_or_text, from_string=False):
     if from_string:
         text = path_or_text
@@ -68,7 +68,7 @@ def read_conllu(path_or_text, from_string=False):
     finish_sentence()
     return sentences
 
-# write_conllu: write the CoNLL-U file
+# Write the CoNLL-U file
 def write_conllu(sentences):
     out_lines = []
     for sent in sentences:
