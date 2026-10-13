@@ -1,17 +1,17 @@
 
 # This file is implemented to build the per-arc table that all later analysis reads.
 # One row = one arc: the word and its head, with:
-#   the distances (computed on the GOLD tree),
-#   and whether Stanza got this word's head (UAS) and head+label (LAS) right.
+# the distances (computed on the GOLD tree),
+# and whether Stanza got this word's head (UAS) and head+label (LAS) right.
 
 import csv
 import b_configuration as config
 from a_conllu_file import read_conllu
 from d_distance import features_distance
 
-COLUMNS = [ "sent_id", "token_id", "linear_distance",
+COLUMNS = [ "sentence_id", "token_id", "linear_distance",
             "distance_to_root", "sentence_length",
-            "correct_uas", "correct_las",
+            "UAS", "LAS",
             ]
 
 # Make the word-by-word alignment btw the gold sentences and the predicted sentences
