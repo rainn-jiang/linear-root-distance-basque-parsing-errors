@@ -33,7 +33,6 @@ def features_distance(tokens):
         if tok["head"] == 0:  #The invented ROOT does not have any of these values
             continue
         features[tok["id"]] = {
-            "linear_distance": linear_distance(tok),
             "distance_to_root": root_distance(tok, by_id),
             "sentence_length": length,
         }

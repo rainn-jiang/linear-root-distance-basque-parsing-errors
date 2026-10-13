@@ -15,17 +15,7 @@ class Sentence:
                 return line.split('=', 1)[1].strip()
         return None
 
-# _parse_feats: parse feature information into a python dictionary
-# for example, Case=Erg|Number=Sing ==> {'Case': 'Erg', 'Number': 'Sing'}
-def _parse_feats(feats_str):
-    if feats_str == '_' or not feats_str:
-        return {}
-    to_return = {}
-    for pair in feats_str.split('|'):
-        if '=' in pair:
-            f, v = pair.split('=', 1)
-            to_return[f] = v
-    return to_return
+
 
 # read_conllu: read the CoNLL-U file
 def read_conllu(path_or_text, from_string=False):
@@ -70,7 +60,6 @@ def read_conllu(path_or_text, from_string=False):
             'lemma': lemma,
             'upos': upos,
             'xpos': xpos,
-            'feats': _parse_feats(feats_str),
             'feats_str': feats_str,
             'head': int(head) if head != '_' else None,
             'deprel': deprel,
