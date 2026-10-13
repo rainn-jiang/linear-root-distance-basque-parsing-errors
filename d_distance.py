@@ -28,7 +28,7 @@ def root_distance(token, by_id):
 def features_distance(tokens):
     by_id = {tok["id"]: tok for tok in tokens}
     length = sentence_length(tokens)
-    features = []
+    features = {}
     for tok in tokens:
         if tok["head"] == 0:  #The invented ROOT does not have any of these values
             continue

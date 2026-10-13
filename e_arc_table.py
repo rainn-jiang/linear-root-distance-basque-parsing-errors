@@ -25,33 +25,33 @@ def build_row(gold, predictions, exclude_punctuation):
         # Ensure they are the same sentence and have the same
         # number of words
         if (gold_sentence.sent_id() != predicted_sentence.sent_id()
-                or len(gold_sentence.tokens()) != len(predicted_sentence.tokens())):
+                or (len(gold_sentence.tokens) != len(predicted_sentence.tokens))):
             raise ValueError("Not the same sentences or they do not have the same number of tokens")
 
 
-    # Calculate the distances here, and use the gold trees to avoid mistakes in finding distances
-    distances = features_distance(gold_sentence.tokens())
-    for gold_token, predicted_token in zip(gold_sentence.tokens(), predicted_sentence.tokens()):
-        # Check word i are the same in both predicted and gold files
-        if gold_token["id"] != predicted_token["id"]:
-            raise ValueError("Not the same token")
+        # Calculate the distances here, and use the gold trees to avoid mistakes in finding distances
+        distances = features_distance(gold_sentence.tokens)
+        for gold_token, predicted_token in zip(gold_sentence.tokens, predicted_sentence.tokens):
+            # Check word i are the same in both predicted and gold files
+            if gold_token["id"] != predicted_token["id"]:
+                raise ValueError("Not the same token")
 
-        # Skip the root word and the punctuation
-        if (gold_token["id"] not in distances
-                or exclude_punctuation and gold_token["upos"] == "PUNCT"):
-            continue
+            # Skip the root word and the punctuation
+            if (gold_token["id"] not in distances
+                    or exclude_punctuation and gold_token["upos"] == "PUNCT"):
+                continue
 
-        # UAS (true = 1, false = 0)
-        uas = int(predicted_token["head"] == gold_token["head"])
+            # UAS (true = 1, false = 0)
+            uas = int(predicted_token["head"] == gold_token["head"])
 
-        # LAS (true = 1, false = 0)
-        las = int(uas == 1 and predicted_token["deprel"] == gold_token["deprel"])
+            # LAS (true = 1, false = 0)
+            las = int(uas == 1 and predicted_token["deprel"] == gold_token["deprel"])
 
-        row = {"sentence_id": gold_sentence.sent_id(), "token_id": gold_token["id"]}
-        row.update(distances[gold_token["id"]])
-        row["LAS"] = las
-        row["UAS"] = uas
-        rows.append(row)
+            row = {"sentence_id": gold_sentence.sent_id(), "token_id": gold_token["id"]}
+            row.update(distances[gold_token["id"]])
+            row["LAS"] = las
+            row["UAS"] = uas
+            rows.append(row)
 
     return rows
 
@@ -75,8 +75,8 @@ def main():
     rows = build_row(gold, predictions, config.EXCLUDE_PUNCTUATION)
     write_rows(rows, config.arcs_path())
 
-    uas = sum(r["correct_uas"] for r in rows) / len(rows)
-    las = sum(r["correct_las"] for r in rows) / len(rows)
+    uas = sum(r["UAS"] for r in rows) / len(rows)
+    las = sum(r["LAS"] for r in rows) / len(rows)
     print(f"{len(rows)} arcs from {len(gold)} sentences  (punctuation excluded: {config.EXCLUDE_PUNCTUATION})")
     print(f"UAS = {uas:.4f}   LAS = {las:.4f}")
     print(f"wrote {config.arcs_path()}")
