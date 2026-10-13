@@ -72,12 +72,12 @@ def main():
     predictions = read_conllu(config.pred_path())
 
     # Build the Arc Table
-    rows = build_row(gold, predictions, config.EXCLUDE_PUNCT)
+    rows = build_row(gold, predictions, config.EXCLUDE_PUNCTUATION)
     write_rows(rows, config.arcs_path())
 
     uas = sum(r["correct_uas"] for r in rows) / len(rows)
     las = sum(r["correct_las"] for r in rows) / len(rows)
-    print(f"{len(rows)} arcs from {len(gold)} sentences  (punctuation excluded: {config.EXCLUDE_PUNCT})")
+    print(f"{len(rows)} arcs from {len(gold)} sentences  (punctuation excluded: {config.EXCLUDE_PUNCTUATION})")
     print(f"UAS = {uas:.4f}   LAS = {las:.4f}")
     print(f"wrote {config.arcs_path()}")
 
