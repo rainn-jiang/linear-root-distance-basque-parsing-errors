@@ -23,6 +23,7 @@ TREEBANKS = {
     "Japanese": "ja_gsd-ud-train.conllu",
     "Chinese": "zh_gsd-ud-train.conllu",
     "Hindi": "hi_hdtb-ud-train.conllu",
+    "Turkish": "tr_imst-ud-train.conllu",
 }
 
 
