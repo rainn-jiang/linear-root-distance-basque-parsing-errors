@@ -28,3 +28,5 @@ def arcs_path(split=None):
 STANZA_LANGUAGE = "eu"
 METRIC = "uas"
 EXCLUDE_PUNCTUATION = True
+
+
