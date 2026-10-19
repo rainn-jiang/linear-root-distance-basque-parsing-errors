@@ -1,4 +1,4 @@
-sentence_id,token_id,linear_distance,distance_to_root,sentence_length,UAS,LAS
+sentence_id,token_id,linear_distance,root_distance,sentence_length,UAS,LAS
 test-s1,1,8,2,19,1,1
 test-s1,3,6,2,19,1,1
 test-s1,5,4,2,19,1,1

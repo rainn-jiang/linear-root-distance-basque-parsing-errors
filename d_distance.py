@@ -34,7 +34,7 @@ def features_distance(tokens):
             continue
         features[tok["id"]] = {
             "linear_distance": linear_distance(tok),
-            "distance_to_root": root_distance(tok, by_id),
+            "root_distance": root_distance(tok, by_id),
             "sentence_length": length,
         }
     return features

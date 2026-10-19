@@ -10,7 +10,7 @@ from a_conllu_file import read_conllu
 from d_distance import features_distance
 
 COLUMNS = [ "sentence_id", "token_id", "linear_distance",
-            "distance_to_root", "sentence_length",
+            "root_distance", "sentence_length",
             "UAS", "LAS",
             ]
 

@@ -1,0 +1,4 @@
+M0: P(error) = -3.642 + 0.569*log(SL)
+M1: P(error) = -3.609 + 0.318*log(SL) + 0.856*log(LD)
+M2: P(error) = -3.730 + 0.498*log(SL) + 0.260*log(RD)
+M3: P(error) = -4.101 - 0.166*log(SL) + 1.144*log(LD) + 1.457*log(RD)

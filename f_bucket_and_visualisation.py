@@ -69,25 +69,25 @@ def draw_panel(ax, table, title):
     ax.tick_params(axis="y", labelsize=9, labelcolor=INK_SOFT, length=0)
     ax.tick_params(axis="x", length=0)
 
-def plot_buckets(ld, rd, out_file):
-    fig, (ax_ld, ax_rd) = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+def plot_buckets(table, title, y_max, out_file):
+    fig, ax = plt.subplots(figsize=(6, 4.2))
     fig.patch.set_facecolor(SURFACE)
-    draw_panel(ax_ld, ld, "Linear distance (LD)")
-    draw_panel(ax_rd, rd, "Distance to root (RD)")
-    ax_ld.set_ylabel("Head error rate (%)", fontsize=10, color=INK_SOFT)
-    ax_ld.set_ylim(bottom=0)
+    draw_panel(ax, table, title)
+    ax.set_ylabel("Head error rate (%)", fontsize=10, color=INK_SOFT)
+    ax.set_ylim(0, y_max)
 
     fig.text(0.01, -0.03,
              "n = number of arcs in the bucket. Punctuation and root words are excluded.",
              fontsize=8.5, color=INK_SOFT)
     fig.tight_layout()
     fig.savefig(out_file, dpi=200, bbox_inches="tight", facecolor=SURFACE)
+    plt.close(fig)
 
 def main():
     table = pd.read_csv(config.arcs_path())
 
     ld = bucket_table(table, "linear_distance", LD_EDGES, LD_LABELS)
-    rd = bucket_table(table, "distance_to_root", RD_EDGES, RD_LABELS)
+    rd = bucket_table(table, "root_distance", RD_EDGES, RD_LABELS)
 
     # Outputs
     both = pd.concat([ld.assign(variable="LD"), rd.assign(variable="RD")], ignore_index=True)
@@ -102,10 +102,15 @@ def main():
     print("\nBy distance to root (RD):")
     print(rd.to_string(index=False, formatters={"error_rate": "{:.4f}".format}))
     print(f"\nwrote {csv_file}")
+    y_max = max(ld["error_rate"].max(), rd["error_rate"].max()) * 100 * 1.15
+    ld_file = config.OUT_DIR / f"buckets_LD_{config.SPLIT}.png"
+    rd_file = config.OUT_DIR / f"buckets_RD_{config.SPLIT}.png"
+    plot_buckets(ld, "Linear Distance (LD)", y_max, ld_file)
+    plot_buckets(rd, "Root Distance (RD)", y_max, rd_file)
+    print(f"wrote {ld_file}")
+    print(f"wrote {rd_file}")
 
-    png_file = config.OUT_DIR / f"buckets_{config.SPLIT}.png"
-    plot_buckets(ld, rd, png_file)
-    print(f"wrote {png_file}")
+
 
 if __name__ == "__main__":
     main()
