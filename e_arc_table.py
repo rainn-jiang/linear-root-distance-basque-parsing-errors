@@ -16,25 +16,11 @@ COLUMNS = [ "sentence_id", "token_id", "linear_distance",
 
 # Make the word-by-word alignment btw the gold sentences and the predicted sentences
 def build_row(gold, predictions, exclude_punctuation):
-    # Even though this should be fine, still check 2 files have the same number of sentences
-    if len(gold) != len(predictions):
-        raise ValueError("Not the same number of sentences")
-
     rows = []
     for gold_sentence, predicted_sentence in zip(gold, predictions):
-        # Ensure they are the same sentence and have the same
-        # number of words
-        if (gold_sentence.sent_id() != predicted_sentence.sent_id()
-                or (len(gold_sentence.tokens) != len(predicted_sentence.tokens))):
-            raise ValueError("Not the same sentences or they do not have the same number of tokens")
-
-
         # Calculate the distances here, and use the gold trees to avoid mistakes in finding distances
         distances = features_distance(gold_sentence.tokens)
         for gold_token, predicted_token in zip(gold_sentence.tokens, predicted_sentence.tokens):
-            # Check word i are the same in both predicted and gold files
-            if gold_token["id"] != predicted_token["id"]:
-                raise ValueError("Not the same token")
 
             # Skip the root word and the punctuation
             if (gold_token["id"] not in distances

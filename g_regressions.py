@@ -55,7 +55,6 @@ def main():
         "log-likelihood": fit.llf,
     } for name, fit in fits.items()])
 
-
     coefficients = pd.DataFrame([{
         "model": name,
         "term": term,

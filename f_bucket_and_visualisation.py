@@ -3,19 +3,14 @@
 import math
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import b_configuration as config
 
-
-# LD: 1 | 2 | 3 | 4 | 5-6 | 7-9 | 10+
 LD_EDGES = [1, 2, 3, 4, 5, 7, 10, float("inf")]
 LD_LABELS = ["1", "2", "3", "4", "5-6", "7-9", "10+"]
 
-# RD: 2 | 3 | 4 | 5 | 6 | 7+
 RD_EDGES = [2, 3, 4, 5, 6, 7, float("inf")]
 RD_LABELS = ["2", "3", "4", "5", "6", "7+"]
-
 
 # We handle with only ONE type of distance at a time,
 # arcs will be grouped based on the distance handled into buckets,
@@ -39,49 +34,14 @@ def bucket_table(table, column, edges, labels):
     return result.reset_index()
 
 # We are doing the visualisation by drawing a line chart here
-SURFACE = "#ffffff"
-INK = "#000000"
-INK_SOFT = "#444444"
-GRID = "#dddddd"
-LINE = "#000000"
-def draw_panel(ax, table, title):
-    x = list(range(len(table)))
-    y = [rate * 100 for rate in table["error_rate"]]
-
-    ax.plot(x, y, color=LINE, linewidth=2, marker="o", markersize=8,
-            markerfacecolor=LINE, markeredgecolor=SURFACE, markeredgewidth=2)
-
-    ax.annotate(f"{y[-1]:.1f}%", (x[-1], y[-1]), textcoords="offset points",
-                xytext=(0, 12), ha="center", fontsize=9, color=INK)
-
-    # horizontal axis: the bucket name, and under it how many arcs the bucket holds.
-    ax.set_xticks(x)
-    ax.set_xticklabels([f"{b}\n(n={n:,})" for b, n in zip(table["bucket"], table["arcs"])],
-                       fontsize=8.5, color=INK_SOFT)
-    ax.set_title(title, fontsize=11, color=INK, loc="left", pad=10)
-
-    ax.set_facecolor(SURFACE)
-    ax.yaxis.grid(True, color=GRID, linewidth=1)
-    ax.set_axisbelow(True)
-    for side in ("top", "right", "left"):
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(GRID)
-    ax.tick_params(axis="y", labelsize=9, labelcolor=INK_SOFT, length=0)
-    ax.tick_params(axis="x", length=0)
-
 def plot_buckets(table, title, y_max, out_file):
-    fig, ax = plt.subplots(figsize=(6, 4.2))
-    fig.patch.set_facecolor(SURFACE)
-    draw_panel(ax, table, title)
-    ax.set_ylabel("Head error rate (%)", fontsize=10, color=INK_SOFT)
-    ax.set_ylim(0, y_max)
-
-    fig.text(0.01, -0.03,
-             "n = number of arcs in the bucket. Punctuation and root words are excluded.",
-             fontsize=8.5, color=INK_SOFT)
-    fig.tight_layout()
-    fig.savefig(out_file, dpi=200, bbox_inches="tight", facecolor=SURFACE)
-    plt.close(fig)
+    x = [f"{b}\n(n={n:,})" for b, n in zip(table["bucket"], table["arcs"])]
+    plt.plot(x, table["error_rate"] * 100, marker="o", color="black")
+    plt.ylim(0, y_max)
+    plt.title(title)
+    plt.ylabel("Head error rate (%)")
+    plt.savefig(out_file, bbox_inches="tight", dpi=150)
+    plt.clf()
 
 def main():
     table = pd.read_csv(config.arcs_path())
