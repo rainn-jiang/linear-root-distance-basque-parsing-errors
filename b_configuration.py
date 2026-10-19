@@ -4,13 +4,13 @@
 from pathlib import Path
 
 # Data
-BDT_DIR = Path("UD_Basque-BDT-master")
+BDT_DIR = Path("UD_Basque-BDT")
 
 # Split
 SPLIT = "test"
 
 # Outputs
-OUT_DIR = Path("Basque Dependency Parsing/Outputs")
+OUT_DIR = Path("Outputs")
 
 # Gold-standard treebank file for a split
 def gold_path(split=None):
