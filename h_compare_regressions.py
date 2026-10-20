@@ -1,0 +1,44 @@
+# This file is used to compare the four models in g_regressions.py
+
+import pandas as pd
+import b_configuration as config
+from g_regressions import prepare, fit_model, MODELS
+from scipy.stats import chi2
+
+table = pd.read_csv(config.arcs_path())
+data = prepare(table)
+
+# We are getting the regressions again
+fits = {name: fit_model(data, predictors) for name, predictors in MODELS.items()}
+
+# We are calculating AIC and making a table for it
+rows = []
+for name, fit in fits.items():
+    rows.append({"model": name, "AIC": -2 * fit.llf + 2 * len(fit.params)})
+
+# Difference btw each one and the one wit the smallest value
+aic = pd.DataFrame(rows)
+aic["delta"] = aic["AIC"] - aic["AIC"].min()
+
+# We are doing likelihood-ratio test to see the necessity of adding each variable
+tests = [
+    ("LD added to SL",    "M0", "M1"),
+    ("RD added to SL",    "M0", "M2"),
+    ("RD added to SL+LD", "M1", "M3"),
+    ("LD added to SL+RD", "M2", "M3"),
+]
+
+rows = []
+for label, small, big in tests:
+    stat = 2 * (fits[big].llf - fits[small].llf)
+    df = 1
+    p = chi2.sf(stat, df)
+    rows.append({"test": label, "chi2": stat, "df": df, "p": p})
+likelihood_ratio = pd.DataFrame(rows)
+print(likelihood_ratio)
+
+# Outputs
+config.OUT_DIR.mkdir(parents=True, exist_ok=True)
+aic.to_csv(config.OUT_DIR / f"comparison_aic_{config.SPLIT}.csv", index=False)
+likelihood_ratio.to_csv(config.OUT_DIR / f"comparison_lr_tests_{config.SPLIT}.csv", index=False)
+
