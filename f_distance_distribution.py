@@ -13,6 +13,7 @@ def main():
         result = pd.DataFrame({
             "distance": counts.index,
             "arcs": counts.values,
+            "percentage": counts.values / counts.sum() * 100,
         })
         result.to_csv(config.OUT_DIR / f"distribution_{name}_{config.SPLIT}.csv", index=False)
 
