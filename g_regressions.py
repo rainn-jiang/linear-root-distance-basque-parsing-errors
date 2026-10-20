@@ -38,7 +38,7 @@ def equation(fit):
         coef = fit.params[term]
         sign = "+" if coef >= 0 else "-"
         text += f" {sign} {abs(coef):.3f}*{term.replace('log_', 'log(')})"
-    return "P(error) = " + text
+    return "Logit P(error) = " + text
 
 
 # Fit the regressions and save the outputs
