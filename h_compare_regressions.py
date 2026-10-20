@@ -32,7 +32,7 @@ rows = []
 for label, small, big in tests:
     stat = 2 * (fits[big].llf - fits[small].llf)
     df = 1
-    p = chi2.sf(stat, df)
+    p = chi2.sf(stat, 1)
     rows.append({"test": label, "chi2": stat, "df": df, "p": p})
 likelihood_ratio = pd.DataFrame(rows)
 print(likelihood_ratio)
