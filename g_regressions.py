@@ -73,7 +73,7 @@ def main():
 
     # regression_models_test: model, predictors, number of arcs, log-likelihood
     config.OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (config.OUT_DIR / f"regression_equations_{config.SPLIT}.txt").write_text("\n".join(equations) + "\n")
+    (config.OUT_DIR / f"regression_equations_{config.SPLIT}.csv").write_text("\n".join(equations) + "\n")
     for name, result in [("models", models), ("coefficients", coefficients)]:
         result.to_csv(config.OUT_DIR / f"regression_{name}_{config.SPLIT}.csv", index=False)
 
