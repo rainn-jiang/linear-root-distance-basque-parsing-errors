@@ -42,5 +42,7 @@ config.OUT_DIR.mkdir(parents=True, exist_ok=True)
 aic.to_csv(config.OUT_DIR / f"comparison_aic_{config.SPLIT}.csv", index=False)
 likelihood_ratio.to_csv(config.OUT_DIR / f"comparison_lr_tests_{config.SPLIT}.csv", index=False)
 
+# We are checking with variables are highly correlated
+# If so, we need to do a VIF test
 print(data[["log_SL", "log_LD", "log_RD"]].corr())
 
