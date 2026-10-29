@@ -5,7 +5,6 @@
 import pandas as pd
 from a_conllu_file import read_conllu
 import b_configuration as config
-import matplotlib
 import matplotlib.pyplot as plt
 
 # This function serves to visualise the distribution of error rates for each dependency type
