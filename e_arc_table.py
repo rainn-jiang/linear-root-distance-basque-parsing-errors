@@ -10,7 +10,7 @@ from a_conllu_file import read_conllu
 from d_distance import features_distance
 
 COLUMNS = [ "sentence_id", "token_id", "linear_distance",
-            "root_distance", "sentence_length",
+            "root_distance", "sentence_length", "deprel",
             "UAS", "LAS",
             ]
 
@@ -37,6 +37,7 @@ def build_row(gold, predictions, exclude_punctuation):
             row.update(distances[gold_token["id"]])
             row["LAS"] = las
             row["UAS"] = uas
+            row["deprel"] = gold_token["deprel"].split(":")[0]
             rows.append(row)
 
     return rows

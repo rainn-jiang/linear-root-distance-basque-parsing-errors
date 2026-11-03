@@ -2,11 +2,12 @@
 
 import pandas as pd
 import b_configuration as config
-from g_regressions import prepare, fit_model, MODELS
+from g_regressions import prepare, fit_model, MODELS, add_type_models
 from scipy.stats import chi2
 
 table = pd.read_csv(config.arcs_path())
 data = prepare(table)
+add_type_models(data)
 
 # We are getting the regressions again
 fits = {name: fit_model(data, predictors) for name, predictors in MODELS.items()}
@@ -16,9 +17,10 @@ rows = []
 for name, fit in fits.items():
     rows.append({"model": name, "AIC": -2 * fit.llf + 2 * len(fit.params)})
 
-# Difference btw each one and the one wit the smallest value
+# Difference btw each one and the one with the smallest value
 aic = pd.DataFrame(rows)
-aic["delta"] = aic["AIC"] - aic["AIC"].min()
+with_type = aic["model"].str.endswith("T")
+aic["delta"] = aic["AIC"] - aic.groupby(with_type)["AIC"].transform("min")
 
 # We are doing likelihood-ratio test to see the necessity of adding each variable
 tests = [
@@ -29,11 +31,12 @@ tests = [
 ]
 
 rows = []
-for label, small, big in tests:
-    stat = 2 * (fits[big].llf - fits[small].llf)
-    df = 1
-    p = chi2.sf(stat, 1)
-    rows.append({"test": label, "chi2": stat, "df": df, "p": p})
+for suffix in ["", "T"]:
+    for label, small, big in tests:
+        stat = 2 * (fits[big + suffix].llf - fits[small + suffix].llf)
+        df = 1
+        p = chi2.sf(stat, 1)
+        rows.append({"test": label + (" +type" if suffix else ""), "chi2": stat, "df": df, "p": p})
 likelihood_ratio = pd.DataFrame(rows)
 print(likelihood_ratio)
 

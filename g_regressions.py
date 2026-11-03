@@ -12,17 +12,25 @@ MODELS = {
     "M2": ["log_SL", "log_RD"],
     "M3": ["log_SL", "log_LD", "log_RD"],
 }
+# Each category of dependency should have at least 30 arcs
+MIN_NUM_ARCS = 30
 
 # Turn the arc table into a table for the regressions
 # Logrithm is applied for all variables
 def prepare(table):
-    return pd.DataFrame({
+    type_counts = table["deprel"].value_counts()
+    rare_types = type_counts[type_counts <= MIN_NUM_ARCS].index
+    deprel = table["deprel"].replace(rare_types, "other")
+    data = pd.DataFrame({
         "error": 1 - table["UAS"],
         "log_SL": np.log(table["sentence_length"]),
         "log_LD": np.log(table["linear_distance"]),
         "log_RD": np.log(table["root_distance"]),
         "sentence": pd.factorize(table["sentence_id"])[0],
     })
+    # For thc corresponding dependency type, "1" is assigned, the rest are "0"
+    types = pd.get_dummies(deprel, prefix="type", drop_first=True, dtype=float)
+    return pd.concat([data, types], axis=1)
 
 # Fit one logistic regression with cluster-robust standard errors by sentence.
 def fit_model(data, predictors):
@@ -38,19 +46,31 @@ def equation(fit):
         coef = fit.params[term]
         sign = "+" if coef >= 0 else "-"
         text += f" {sign} {abs(coef):.3f}*{term.replace('log_', 'log(')})"
+    if any(t.startswith("type_") for t in fit.params.index):
+        text += " + type effects"
     return "Logit P(error) = " + text
 
+# Add M0T-M3T
+def add_type_models(data):
+    type_cols = [c for c in data.columns if c.startswith("type_")]
+    for name in list(MODELS):
+        MODELS[name + "T"] = MODELS[name] + type_cols
 
 # Fit the regressions and save the outputs
 def main():
     table = pd.read_csv(config.arcs_path())
     data = prepare(table)
 
+    type_cols = [c for c in data.columns if c.startswith("type_")]
+    for name in list(MODELS):
+        MODELS[name + "T"] = MODELS[name] + type_cols
+
     fits = {name: fit_model(data, predictors) for name, predictors in MODELS.items()}
 
     models = pd.DataFrame([{
         "model": name,
-        "predictors": " + ".join(p.replace("log_", "") for p in MODELS[name]),
+        "predictors": " + ".join(p.replace("log_", "") for p in MODELS[name] if not p.startswith("type_"))
+                      + (" + type" if name.endswith("T") else ""),
         "arcs": int(fit.nobs),
         "log-likelihood": fit.llf,
     } for name, fit in fits.items()])
@@ -62,7 +82,7 @@ def main():
         "odds_ratio": np.exp(fit.params[term]),
         "se_clustered": fit.bse[term],
         "p": fit.pvalues[term],
-    } for name, fit in fits.items() for term in fit.params.index])
+    } for name, fit in fits.items() for term in fit.params.index if term != "const" and not term.startswith("type_")])
 
     equations = [f"{name}: {equation(fit)}" for name, fit in fits.items()]
 
