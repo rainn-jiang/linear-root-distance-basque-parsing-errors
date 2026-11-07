@@ -2,7 +2,6 @@
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
 import matplotlib.pyplot as plt
 import b_configuration as config
 from g_regressions import prepare, fit_model, add_type_models, MODELS
