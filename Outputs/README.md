@@ -39,23 +39,31 @@ One row per relation type.
 
 | Column | Meaning |
 |---|---|
-| `deprel` | relation type |
+| `deprel` | dependency type |
 | `arcs` | number of arcs of this type |
 | `head_errors`, `label_errors` | number of head / label errors in this type |
 | `head_error_rate`, `label_error_rate` | errors divided by `arcs` (rates within the type) |
 | `share_of_arcs` | this type's share of all arcs |
 | `share_of_head_errors`, `share_of_label_errors` | this type's share of all head / label errors |
 | `overall_errors` | head errors + label errors |
-| `share_of_overall_errors` | this type's share of all errors |
+| `share_of_overall_errors` | this type's errors share of all errors |
 
-The figure shows the three error shares as bars and each type's share of all arcs as a diamond: a bar longer than its diamond means the type accounts for more errors than its frequency alone would predict.
+The figure shows the three error shares as bars and each type's share of all arcs as a diamond: a bar longer than its diamond means it is the type itself accounts for more errors.
 
 ## Regression results (from `g_regressions.py`)
 
-Logistic regressions of head error on log(SL), log(LD) and log(RD), with standard errors clustered by sentence. Models: **M0** = SL, **M1** = SL + LD, **M2** = SL + RD, **M3** = SL + LD + RD; **M0T-M3T** are the same models plus relation type (one 0/1 variable per type; types with 30 or fewer arcs are merged into `other`).
+Logistic regressions of head error on log(SL), log(LD) and log(RD), with standard errors clustered by sentence. Models: **M0** = SL, **M1** = SL + LD, **M2** = SL + RD, **M3** = SL + LD + RD; **M0T-M3T** are the same models with the control over dependency type (one 0/1 variable per type; types with 30 or fewer arcs are merged into `other`).
 
 ### `regression_models_test.csv`
-`model`, `predictors`, `arcs`, `log-likelihood`.
+One row per model (8 rows).
+
+| Column | Meaning |
+|---|---|
+| `model` | Model name: `M0`-`M3`, and `M0T`-`M3T` for the same models plus relation type |
+| `predictors` | Variables in the model: SL (sentence length), LD (linear distance), RD (root distance); `+ type` means the relation-type variables are included |
+| `arcs` | Number of arcs the model was fitted on (18,671 for every model) |
+| `log-likelihood` | Log of the likelihood of the data under the fitted model. It is always negative, and the closer to 0, the better the model fits the same arcs. It is the input for the AIC and the likelihood-ratio tests in `comparison_aic_test.csv` and `comparison_lr_tests_test.csv` |
+
 
 ### `regression_coefficients_test.csv`
 One row per model and variable (the intercept and the relation-type variables are left out).
