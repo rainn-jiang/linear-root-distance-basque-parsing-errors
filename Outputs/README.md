@@ -1,19 +1,12 @@
 # Outputs
 
-Every file here is produced by a script in the repository root (see the main `README.md` for the run order). The `_test` in each file name is the data split set in `b_configuration.py`; the files shipped in this folder are for the **test** split of UD_Basque-BDT.
+This file serves as a guidance when reading the output files. The `test` in each file name is the data split set in `b_configuration.py`; the files shipped in this folder are for the **test** split of UD_Basque-BDT.
 
-Terms used below:
 
-- **arc**: one word and its head (the root word and punctuation are excluded: 18,671 arcs in the test split).
-- **head error**: Stanza chose the wrong head for the word (`UAS = 0`).
-- **label error**: the head is right but the relation label is wrong. Head errors and label errors never overlap.
-- **relation type (`deprel`)**: the main type of the GOLD relation; subtypes are merged (`obl:arg` becomes `obl`).
-- **LD, RD, SL**: linear distance, root distance (a direct dependent of the root word has RD = 2) and sentence length, all computed on the gold tree.
-
-## Data tables
+## Tables
 
 ### `pred_test.conllu` (from `c_run_stanza.py`)
-Stanza's predictions in CoNLL-U format: the gold test file with HEAD and DEPREL replaced by Stanza's output.
+Stanza's predictions in CoNLL-U format
 
 ### `arcs_test.csv` (from `e_arc_table.py`)
 One row per arc (18,671 rows). All later analysis reads this file.
@@ -22,10 +15,10 @@ One row per arc (18,671 rows). All later analysis reads this file.
 |---|---|
 | `sentence_id` | `sent_id` of the sentence in the treebank |
 | `token_id` | position of the word in the sentence |
-| `linear_distance` | LD = absolute difference between the word's position and its head's position |
-| `root_distance` | RD = number of steps from the word up to the root |
+| `linear_distance` | LD  |
+| `root_distance` | RD  |
 | `sentence_length` | number of words in the sentence (punctuation included) |
-| `deprel` | main type of the gold relation |
+| `deprel` | dependency type |
 | `UAS` | 1 if Stanza's head is correct, otherwise 0 |
 | `LAS` | 1 if head and label are both correct, otherwise 0 |
 
