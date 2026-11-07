@@ -3,7 +3,7 @@
 This file serves as a guidance when reading the output files. The `test` in each file name is the data split set in `b_configuration.py`; the files shipped in this folder are for the **test** split of UD_Basque-BDT.
 
 
-## Tables
+## Data Tables
 
 ### `pred_test.conllu` (from `c_run_stanza.py`)
 Stanza's predictions in CoNLL-U format
@@ -55,45 +55,40 @@ The figure shows the three error shares as bars and each type's share of all arc
 Logistic regressions of head error on log(SL), log(LD) and log(RD), with standard errors clustered by sentence. Models: **M0** = SL, **M1** = SL + LD, **M2** = SL + RD, **M3** = SL + LD + RD; **M0T-M3T** are the same models with the control over dependency type (one 0/1 variable per type; types with 30 or fewer arcs are merged into `other`).
 
 ### `regression_models_test.csv`
-One row per model (8 rows).
 
 | Column | Meaning |
 |---|---|
-| `model` | Model name: `M0`-`M3`, and `M0T`-`M3T` for the same models plus relation type |
-| `predictors` | Variables in the model: SL (sentence length), LD (linear distance), RD (root distance); `+ type` means the relation-type variables are included |
+| `model` | Model name: `M0`-`M3` and `M0T`-`M3T` |
+| `predictors` | Variables in the model: SL (sentence length), LD (linear distance), RD (root distance); `+ type` means the dependency-type variables are included |
 | `arcs` | Number of arcs the model was fitted on (18,671 for every model) |
-| `log-likelihood` | Log of the likelihood of the data under the fitted model. It is always negative, and the closer to 0, the better the model fits the same arcs. It is the input for the AIC and the likelihood-ratio tests in `comparison_aic_test.csv` and `comparison_lr_tests_test.csv` |
+| `log-likelihood` | Log of the likelihood of the data under the fitted model.  It is the input for the AIC and the likelihood-ratio tests in `comparison_aic_test.csv` and `comparison_lr_tests_test.csv` |
 
 
 ### `regression_coefficients_test.csv`
-One row per model and variable (the intercept and the relation-type variables are left out).
 
 | Column | Meaning |
 |---|---|
 | `coef` | logistic regression coefficient for the **natural log** of the variable |
-| `odds_ratio` | `exp(coef)`: factor by which the odds of a head error change when the variable is multiplied by e (about 2.72). For the effect of **doubling** the variable use `2 ** coef` |
+| `odds_ratio` | odds_ratio = exp(coef): how many times higher the odds of a head error become when the variable is multiplied by 2.72. |
 | `se_clustered` | standard error, clustered by sentence |
 | `p` | Wald p-value based on `se_clustered` |
 
 ### `regression_equations_test.csv`
-Plain text (despite the extension): one line per model with the fitted equation. For M0T-M3T the relation-type terms are summarised as `+ type effects`.
+Write the regressions in the equation format.
 
-### `comparison_aic_test.csv`, `comparison_lr_tests_test.csv` (from `h_compare_regressions.py`)
+### `comparison_aic_test.csv` (from `h_compare_regressions.py`)
 - AIC table: `model`, `AIC`, `delta` = AIC minus the AIC of the best model in the same family (M0-M3, or M0T-M3T).
-- Likelihood-ratio tests: `test`, `chi2`, `df`, `p`; the first four rows are for M0-M3, the last four (marked `+type`) for M0T-M3T. These p-values assume independent arcs and are therefore optimistic; the clustered Wald p-values in the coefficient table are the more trustworthy ones.
+
+### `comparison_lr_tests_test.csv` (from `h_compare_regressions.py`)
+- Likelihood-ratio tests: `test`, `chi2`, `df`, `p`; the first four rows are for M0-M3, the last four (marked `+type`) for M0T-M3T.
 
 ### `regression_curve_M0_test.png` ... `regression_curve_M3_test.png` (from `j_visualisation_for_regression.py`)
-Predicted probability of a head error against each variable of the model, with the other variables held at their sample means. Solid line = model without relation type, dashed line = the same model with relation type.
+Visualisation of each regression. The vertical axis is always the error rate, while the horizontal axis is the variable we are changing. Solid lines are without type, while dashed lines are with types
 
 ## Regressions within relation types (from `k_regression_by_type.py`)
 
-M0-M3 fitted separately inside each relation type that has at least 100 head errors: `advcl`, `advmod`, `cc`, `conj`, `nmod`, `nsubj`, `obj`, `obl`. The types with fewer errors are too sparse for a stable regression.
+M0-M3 fitted separately inside each relation type that has at least 100 head errors: `advcl`, `advmod`, `cc`, `conj`, `nmod`, `nsubj`, `obj`, `obl`.
 
-- `regression_by_type_models_test.csv`: `type`, `model`, `predictors`, `arcs`, `head_errors`, `log-likelihood`, `AIC`, `delta` (difference to the best model **within the same type**).
-- `regression_by_type_coefficients_test.csv`: same columns as `regression_coefficients_test.csv`, plus `type`.
-- `regression_by_type_equations_test.csv`: fitted equations, one line per type and model (plain text).
-- `regression_by_type_curves_<type>_test.png`: one figure per type with three panels (SL, LD, RD). Solid line = M3 fitted inside this type, dashed line = M3 fitted on all arcs.
+We are doing the same thing as what we did in `h_compare_regressions.py` and `j_visualisation_for_regression.py`. The only difference is that all models now are not controlling types as we are regressing within types.
+Another difference is in visualisation: dashed lines are M0 -- M3 without controlling types for all arcs
 
-## Cross-language appendix (`../Cross-Language/Outputs/cross_language_ld_rd.csv`)
-
-From `Cross-Language/cross_language_check.py`: for each of 11 treebanks (training sections, gold trees only), `language`, `sentences`, `arcs` and `spearman_rho` = Spearman rank correlation between LD and RD over all arcs.
