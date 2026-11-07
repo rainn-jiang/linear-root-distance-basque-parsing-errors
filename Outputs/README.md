@@ -23,7 +23,13 @@ One row per arc (18,671 rows). All later analysis reads this file.
 | `LAS` | 1 if head and label are both correct, otherwise 0 |
 
 ### `distribution_LD_test.csv`, `distribution_RD_test.csv` (from `f_distance_distribution.py`)
-How many arcs have each distance value: `distance`, `arcs`, `percentage` (share of all arcs).
+It answers the question how many arcs have each distance value.
+| Column | Meaning |
+|---|---|
+|`distance`| RD or LD |
+|`arcs`| number of arcs that have such distance value |
+|`percentage`|share of all arcs|
+
 
 ### `buckets_test.csv` (from `f_bucket_and_visualisation.py`)
 Error rate per distance bucket: `variable` (LD or RD), `bucket` (e.g. `1`, `5-6`, `10+`), `arcs`, `errors` (head errors), `error_rate`. Plots of the same numbers: `buckets_LD_test.png`, `buckets_RD_test.png`.
