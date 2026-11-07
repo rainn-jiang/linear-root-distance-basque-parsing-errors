@@ -43,6 +43,8 @@ def fit_model(data, predictors):
 def equation(fit):
     text = f"{fit.params['const']:.3f}"
     for term in fit.params.index[1:]:
+        if term.startswith("type_"):  # skip the type dummies
+            continue
         coef = fit.params[term]
         sign = "+" if coef >= 0 else "-"
         text += f" {sign} {abs(coef):.3f}*{term.replace('log_', 'log(')})"
