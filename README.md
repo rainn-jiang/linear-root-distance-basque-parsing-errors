@@ -86,7 +86,7 @@ python Cross-Language/cross_language_check.py
 ```
 
 ## Data
-- **UD_Basque-BDT** (in `UD_Basque-BDT/`): https://github.com/UniversalDependencies/UD_Basque-BDT with unchanged license
+- **UD_Basque-BDT** (in `UD_Basque-BDT/`): https://github.com/UniversalDependencies/UD_Basque-BDT with unchanged license.
 - **Cross-Language treebanks** (in `Cross-Language/`): the training splits of the English (EWT), Spanish (GSD), German (GSD), Russian (GSD), Finnish (TDT), Hungarian (Szeged), Japanese (GSD), Chinese (GSD), Hindi (HDTB), Turkish (IMST), and Basque (BDT) UD treebanks, and each of them can be downloaded through GitHub.
 - **Parser predictions** (`Outputs/pred_test.conllu`): Stanza Basque dependency parser (version 1.14.0) 
 - **Results** (`Outputs/`): every table and figure in the analysis are documented in [`Outputs/README.md`](Outputs/README.md).
