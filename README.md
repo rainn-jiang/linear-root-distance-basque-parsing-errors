@@ -17,7 +17,7 @@ Basque is a morphologically rich, agglutinative, and  head-final language with f
 so it is a good test of whether distance explains parsing errors outside English-like relatively-fixed word order. 
 
 However, the question we examine is not specific to Basque: 
-in a cross-language check on the gold trees of 11 UD treebanks from several language families (Cross-Language/), 
+in a cross-language check on the gold trees of 11 UD treebanks from several language families (`Cross-Language/`), 
 LD and RD are negatively correlated in every language (Spearman ρ from −0.19 for English to −0.35 for Chinese; −0.29 for Basque), 
 i.e. longer arcs tend to be higher in the tree. 
 
