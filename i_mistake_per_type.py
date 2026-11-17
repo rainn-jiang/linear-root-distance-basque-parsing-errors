@@ -81,7 +81,7 @@ def main():
     result = result.sort_values("head_errors", ascending=False)
 
     config.OUT_DIR.mkdir(parents=True, exist_ok=True)
-    result.to_csv(config.OUT_DIR / f"error_by_type{config.SPLIT}.csv")
+    result.to_csv(config.OUT_DIR / f"error_by_type_{config.SPLIT}.csv")
     plot_error_rates(result, config.OUT_DIR /  f"deprel_errors_{config.SPLIT}.png")
 
 if __name__ == "__main__":

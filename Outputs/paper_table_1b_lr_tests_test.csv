@@ -1,0 +1,9 @@
+test,with_type,chi2,p
+LD added to SL,no,893.6,<0.001
+RD added to SL,no,14.3,<0.001
+RD added to SL+LD,no,329.5,<0.001
+LD added to SL+RD,no,1208.7,<0.001
+LD added to SL,yes,489.6,<0.001
+RD added to SL,yes,36.9,<0.001
+RD added to SL+LD,yes,250.6,<0.001
+LD added to SL+RD,yes,703.3,<0.001

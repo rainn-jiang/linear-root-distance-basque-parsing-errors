@@ -39,6 +39,16 @@ def fit_model(data, predictors):
     return sm.Logit(data["error"], X).fit(
         disp=0, cov_type="cluster", cov_kwds={"groups": data["sentence"]})
 
+# Effect of doubling one variable: the odds are multiplied by 2 ** coef
+# The 95% interval is coef +- 1.96 clustered standard errors, then transformed in the same way
+def doubling(fit, term):
+    coef, se = fit.params[term], fit.bse[term]
+    return {
+        "doubling": 2 ** coef,
+        "doubling_low": 2 ** (coef - 1.96 * se),
+        "doubling_high": 2 ** (coef + 1.96 * se),
+    }
+
 # Write a fitted model as an expression
 def equation(fit):
     text = f"{fit.params['const']:.3f}"
@@ -84,6 +94,7 @@ def main():
         "odds_ratio": np.exp(fit.params[term]),
         "se_clustered": fit.bse[term],
         "p": fit.pvalues[term],
+        **doubling(fit, term),
     } for name, fit in fits.items() for term in fit.params.index if term != "const" and not term.startswith("type_")])
 
     equations = [f"{name}: {equation(fit)}" for name, fit in fits.items()]

@@ -31,7 +31,8 @@ def draw_pair(name):
     fig, axes = plt.subplots(1, len(shown), figsize=(4 * len(shown), 4), sharey=True, squeeze=False)
     for ax, column in zip(axes[0], shown):
         raw, label = VARIABLES[column]
-        values = np.arange(1, int(table[raw].quantile(0.99)) + 1)
+        # Only draw where there is data: from the minimum to the 99th percentile
+        values = np.arange(int(table[raw].min()), int(table[raw].quantile(0.99)) + 1)
         for model, style, text in [(name, "-", "without type"), (name + "T", "--", "with type")]:
             probability = probability_curve(fits[model], MODELS[model], column, values)
             ax.plot(values, probability * 100, color="black", linestyle=style, label=text)

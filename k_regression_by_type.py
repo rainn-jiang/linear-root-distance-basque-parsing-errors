@@ -1,7 +1,7 @@
 # This file is to look at regressions by dependency type
 # We are doing the same thing in g and j
 
-from g_regressions import prepare, fit_model, add_type_models, MODELS
+from g_regressions import prepare, fit_model, doubling, MODELS
 import b_configuration as config
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -57,6 +57,7 @@ coefficients = pd.DataFrame([{
     "odds_ratio": np.exp(fit.params[term]),
     "se_clustered": fit.bse[term],
     "p": fit.pvalues[term],
+    **doubling(fit, term),
 } for (deprel, name), fit in fits.items() for term in fit.params.index if term != "const"])
 
 config.OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -80,17 +81,19 @@ VARIABLES = {
     "log_RD": ("root_distance", "Distance to root (arcs)"),
 }
 
-# We only plot M3 with dashed lines for the one with all types
+# Solid = M3 fitted inside the type, dashed = M3 fitted on all arcs.
+# Both are drawn at this type's mean values of the other variables, so the two lines differ only in their coefficients
 pooled = fit_model(data, MODELS["M3"])
 for deprel in types:
     mask = table["deprel"] == deprel
     fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
     for ax, (column, (raw, label)) in zip(axes, VARIABLES.items()):
-        values = np.arange(1, int(table.loc[mask, raw].quantile(0.99)) + 1)
+        # Only draw where this type has data: from its minimum to its 99th percentile
+        values = np.arange(int(table.loc[mask, raw].min()), int(table.loc[mask, raw].quantile(0.99)) + 1)
         own = probability_curve(fits[(deprel, "M3")], MODELS["M3"], column, values, data[mask])
-        everything = probability_curve(pooled, MODELS["M3"], column, values, data)
+        everything = probability_curve(pooled, MODELS["M3"], column, values, data[mask])
         ax.plot(values, own * 100, color="black", linestyle="-", label=deprel)
-        ax.plot(values, everything * 100, color="black", linestyle="--", label="all types")
+        ax.plot(values, everything * 100, color="black", linestyle="--", label="all arcs (pooled)")
         ax.set_xlabel(label)
     axes[0].set_ylabel("Predicted head error rate (%)")
     axes[0].legend()
