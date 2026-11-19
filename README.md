@@ -61,7 +61,7 @@ Scripts are numbered in the order they are run. File paths and settings (split, 
 | `k_regression_by_type.py` | The regressions fitted separately within the relation types that have the most errors | `Outputs/regression_by_type_models_test.csv`<br>`Outputs/regression_by_type_coefficients_test.csv`<br>`Outputs/regression_by_type_equations_test.csv`<br>`Outputs/regression_by_type_curves_advcl_test.png`<br>`Outputs/regression_by_type_curves_advmod_test.png`<br>`Outputs/regression_by_type_curves_cc_test.png`<br>`Outputs/regression_by_type_curves_conj_test.png`<br>`Outputs/regression_by_type_curves_nmod_test.png`<br>`Outputs/regression_by_type_curves_nsubj_test.png`<br>`Outputs/regression_by_type_curves_obj_test.png`<br>`Outputs/regression_by_type_curves_obl_test.png` |
 | `l_paper_tables.py` | Formats the results into the tables of the paper (selecting, rounding and formatting only; nothing is fitted) | `Outputs/paper_table_1_models_test.csv`<br>`Outputs/paper_table_1b_lr_tests_test.csv`<br>`Outputs/paper_table_2_coefficients_test.csv`<br>`Outputs/paper_table_A1_all_coefficients_test.csv`<br>`Outputs/paper_table_A2_by_type_test.csv` |
 | `m_figure_fit_check.py` | Checks how well M3 fits: for every value of LD and of RD (no buckets), the observed error rate against the average error rate that M3 predicts for the arcs with this value (uses the models of `g_regressions.py`). The figures show only the values with at least 30 arcs | `Outputs/figure_fit_check_M3_LD_test.png`<br>`Outputs/figure_fit_check_M3_RD_test.png`<br>`Outputs/figure_fit_check_M3_test.csv` |
-| `n_figure_masking.py` | Shows that the two distances mask each other: the effect of RD when it is the only distance in the model (M2) and when LD is also in the model (M3), for all arcs and for each relation type | `Outputs/figure_masking_RD_test.png` |
+| `n_figure_suppression.py` | Shows that the two distances suppress each other: the effect of each distance when it is the only distance in the model (M1 for LD, M2 for RD) and when the other distance is also in the model (M3), for all arcs and for each relation type, in two side-by-side panels | `Outputs/figure_suppression_test.png` |
 | `o_descriptive_statistics.py` | Describes the three variables of the arc table: the smallest, the median and the largest value of LD, RD and SL | `Outputs/descriptive_statistics_test.csv` |
 | `p_figure_head_errors_by_type.py` | Draws the head errors by dependency type for the paper: the share of all head errors that falls on each type against the share of all arcs that the type makes up (the same plot as `i_mistake_per_type.py`, but with head errors only) | `Outputs/figure_head_errors_by_type_test.png` |
 
@@ -97,7 +97,7 @@ python j_visualisation_for_regression.py
 python k_regression_by_type.py
 python l_paper_tables.py
 python m_figure_fit_check.py
-python n_figure_masking.py
+python n_figure_suppression.py
 python o_descriptive_statistics.py
 python p_figure_head_errors_by_type.py
 ```
