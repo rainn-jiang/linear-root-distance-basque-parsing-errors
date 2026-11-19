@@ -1,0 +1,4 @@
+variable,min,median,max
+LD,1,1.0,32
+RD,2,3.0,10
+SL,3,16.0,39

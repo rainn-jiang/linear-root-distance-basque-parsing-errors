@@ -109,6 +109,16 @@ We are doing the same thing as what we did in `h_compare_regressions.py` and `j_
 - `regression_by_type_equations_test.csv`: fitted equations, one line per type and model (plain text).
 - `regression_by_type_curves_<type>_test.png`: one figure per type with three panels (SL, LD, RD). Solid line = M3 fitted inside this type, dashed line = M3 fitted on all arcs. Both lines are drawn at this type's mean values of the other variables and over this type's range of values, so they differ only in their coefficients.
 
+## Descriptive statistics (from `o_descriptive_statistics.py`)
+
+### `descriptive_statistics_test.csv`
+The smallest, the median and the largest value of each variable of `arcs_test.csv`.
+
+| Column | Meaning |
+|---|---|
+| `variable` | LD (linear distance), RD (root distance) or SL (sentence length) |
+| `min`, `median`, `max` | smallest, median and largest value over all arcs |
+
 ## Tables for the paper (from `l_paper_tables.py`)
 
 Formatted copies of the results above. Nothing new is fitted: numbers are selected, rounded and written as text (p-values below 0.001 are written `<0.001`).
@@ -121,8 +131,11 @@ Formatted copies of the results above. Nothing new is fitted: numbers are select
 
 ## Figures for the paper
 
-### `figure_fit_check_M3_test.png` and `figure_fit_check_M3_test.csv` (from `m_figure_fit_check.py`)
-Checks whether M3 reproduces the error rates in the data. For every LD and RD bucket (the same buckets as in `buckets_test.csv`), the figure shows the observed head error rate (solid line) and the average head error probability that M3 predicts for the arcs in that bucket (dashed line). A gap between the two lines means that the shape of the model does not match the data in that bucket. Columns of the csv: `variable`, `bucket`, `arcs`, `errors`, `error_rate` (observed), `predicted`, `difference` (`predicted` minus `error_rate`).
+### `figure_fit_check_M3_LD_test.png`, `figure_fit_check_M3_RD_test.png` and `figure_fit_check_M3_test.csv` (from `m_figure_fit_check.py`)
+Checks whether M3 reproduces the error rates in the data, with one figure for LD and one for RD. For every value of the distance (no buckets), the figure shows the observed head error rate (solid line) and the average head error probability that M3 predicts for the arcs with this value (dashed line). A gap between the two lines means that the shape of the model does not match the data at that value. The figures show only the values with at least 30 arcs (`MIN_NUM_ARCS` in `g_regressions.py`), because a rate over a handful of arcs is only noise; the csv keeps all values. Columns of the csv: `variable` (LD or RD), `distance`, `arcs`, `errors`, `error_rate` (observed), `predicted`, `difference` (`predicted` minus `error_rate`).
 
 ### `figure_masking_RD_test.png` (from `n_figure_masking.py`)
 Shows that LD and RD mask each other. Each line is one set of arcs: the thick black line is all arcs, the grey lines are the relation types of `k_regression_by_type.py`. The left end is the effect of doubling RD when RD is the only distance in the model (M2), the right end is the same effect when LD is also in the model (M3). The effect is the factor by which the odds of a head error are multiplied (log scale); the dotted line at 1 means no effect, so a line that starts below it has the opposite direction when RD is alone.
+
+### `figure_head_errors_by_type_test.png` (from `p_figure_head_errors_by_type.py`)
+Head errors by dependency type, read from `error_by_type_test.csv`. Each bar is the share of all head errors that falls on this type; each diamond is the share of all arcs that the type makes up. A bar longer than its diamond means the type accounts for more head errors than its frequency alone would predict. It is the head-error panel of `deprel_errors_test.png` drawn on its own.
